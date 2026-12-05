@@ -19,6 +19,10 @@ updates:
       rpsec:
         patterns:
           - "rspec*"
+          - "capybara*"
+          - "factory_bot*"
+          - "parallel_tests"
+          - "simplecov*"
       # 依存は最初に条件が合った group に入るので、名前で分けた group より後に置く
       minor:
         update-types: ["minor", "patch"]
