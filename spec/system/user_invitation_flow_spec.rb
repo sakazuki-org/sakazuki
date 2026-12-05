@@ -38,7 +38,9 @@ RSpec.describe "User invitation flow" do
 
   describe "sending an invitation" do
     context "when the email is not registered" do
-      before { send_invitation(invitee_email) }
+      before do
+        send_invitation(invitee_email)
+      end
 
       it "sends an invitation email to the address" do
         expect(ActionMailer::Base.deliveries.last.to).to contain_exactly(invitee_email)
@@ -52,7 +54,9 @@ RSpec.describe "User invitation flow" do
     context "when the email is already registered" do
       let(:registered) { create(:user, admin: false) }
 
-      before { send_invitation(registered.email) }
+      before do
+        send_invitation(registered.email)
+      end
 
       it "does not send an email" do
         expect(ActionMailer::Base.deliveries).to be_empty
@@ -65,10 +69,14 @@ RSpec.describe "User invitation flow" do
   end
 
   describe "accepting an invitation" do
-    before { send_invitation(invitee_email) }
+    before do
+      send_invitation(invitee_email)
+    end
 
     context "with a valid password" do
-      before { accept_invitation(invitation_url, password: new_password) }
+      before do
+        accept_invitation(invitation_url, password: new_password)
+      end
 
       it "allows the invitee to sign in with the password" do
         sign_in_with(invitee_email, new_password)
@@ -80,7 +88,9 @@ RSpec.describe "User invitation flow" do
     context "with a too short password" do
       let(:short_password) { "a" * (Devise.password_length.min - 1) }
 
-      before { accept_invitation(invitation_url, password: short_password) }
+      before do
+        accept_invitation(invitation_url, password: short_password)
+      end
 
       it "shows an error on the password field" do
         expect(page).to have_css("#invitationsPasswordValidationFeedback")
@@ -94,7 +104,9 @@ RSpec.describe "User invitation flow" do
     end
 
     context "with a mismatched password confirmation" do
-      before { accept_invitation(invitation_url, password: new_password, password_confirmation: "other-password") }
+      before do
+        accept_invitation(invitation_url, password: new_password, password_confirmation: "other-password")
+      end
 
       it "shows an error on the password confirmation field" do
         expect(page).to have_css("#invitationsPasswordConfirmationValidationFeedback")
