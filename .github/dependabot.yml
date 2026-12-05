@@ -60,6 +60,7 @@ updates:
       actions:
         patterns:
           - "actions/*"
+        update-types: ["minor", "patch"]
       # 依存は最初に条件が合った group に入るので、名前で分けた group より後に置く
       minor:
         update-types: ["minor", "patch"]
