@@ -10,11 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 20_240_909_094_424) do
+ActiveRecord::Schema[8.1].define(version: 20_261_205_061_006) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
+
+  create_table "devise_invitations", force: :cascade do |t|
+    t.string("invitation_token")
+    t.datetime("invitation_created_at")
+    t.datetime("invitation_sent_at")
+    t.datetime("invitation_accepted_at")
+    t.datetime("superseded_at")
+    t.string("superseded_reason")
+    t.datetime("revoked_at")
+    t.datetime("resource_created_at")
+    t.json("invite_key", default: {}, null: false)
+    t.string("invite_key_digest", null: false)
+    t.string("invitable_type")
+    t.bigint("invitable_id")
+    t.string("invited_by_type")
+    t.bigint("invited_by_id")
+    t.datetime("created_at", null: false)
+    t.datetime("updated_at", null: false)
+    t.index(%w[invitable_type invitable_id], name: "index_devise_invitations_on_invitable")
+    t.index(%w[invitable_type invite_key_digest], name: "index_devise_invitations_on_type_and_invite_key")
+    t.index(["invitation_token"], name: "index_devise_invitations_on_invitation_token", unique: true)
+    t.index(%w[invited_by_type invited_by_id], name: "index_devise_invitations_on_invited_by")
   end
 
   create_table "photos", force: :cascade do |t|
@@ -74,13 +97,7 @@ ActiveRecord::Schema[8.1].define(version: 20_240_909_094_424) do
     t.string("email", default: "", null: false)
     t.string("encrypted_password", default: "", null: false)
     t.integer("failed_attempts", default: 0, null: false)
-    t.datetime("invitation_accepted_at", precision: nil)
-    t.datetime("invitation_created_at", precision: nil)
     t.integer("invitation_limit")
-    t.datetime("invitation_sent_at", precision: nil)
-    t.string("invitation_token")
-    t.integer("invited_by_id")
-    t.string("invited_by_type")
     t.datetime("last_sign_in_at", precision: nil)
     t.string("last_sign_in_ip")
     t.datetime("locked_at", precision: nil)
@@ -92,7 +109,6 @@ ActiveRecord::Schema[8.1].define(version: 20_240_909_094_424) do
     t.string("unlock_token")
     t.datetime("updated_at", null: false)
     t.index(["email"], name: "index_users_on_email", unique: true)
-    t.index(["invitation_token"], name: "index_users_on_invitation_token", unique: true)
     t.index(["reset_password_token"], name: "index_users_on_reset_password_token", unique: true)
     t.index(["unlock_token"], name: "index_users_on_unlock_token", unique: true)
   end
