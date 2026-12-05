@@ -232,6 +232,26 @@ RSpec はファイルの場所から spec の種類を推定します。使っ�
 本番へのデプロイ手順は [デプロイの wiki](https://github.com/momocus/sakazuki/wiki/Deployment) にあります。
 Fly.io にデプロイできます（`fly.toml` を参照）。
 
+main に push すると `.github/workflows/fly.yml` がデプロイし、`fly.toml` の `release_command`（`db:prepare`）が本番のマイグレーションを流します。
+戻せないマイグレーションを含む PR は、マージの直前に本番 DB のバックアップを取ります。
+
+### 本番 DB のバックアップ
+
+本番 DB は Unmanaged Fly Postgres のアプリ `sakazuki-db` です。
+`fly auth login` でログインしたうえで、次のコマンドを使います。
+`-a sakazuki-db` を必ず付けます。付けないとレポの `fly.toml` のアプリ `sakazuki` を見に行き、失敗します。
+
+- ボリュームの ID を調べる: `fly volumes list -a sakazuki-db`
+- スナップショットの一覧: `fly volumes snapshots list <volume id> -a sakazuki-db`
+  - 1 日 1 回自動で取られ、5 日間保持される
+- スナップショットを手動で取る: `fly volumes snapshots create <volume id> -a sakazuki-db`
+  - 予約した時点で返るので、一覧で `STATUS` が `created` になるまで待つ
+
+`fly postgres backup` は Flexclusters 専用で、`sakazuki-db` では使えません。
+
+スナップショットから戻すときは、新しいボリュームと Postgres を作ってアプリの接続先を切り替えることになり、手間がかかります。
+テーブル単位で戻したいなら `pg_dump` で別に取る手もありますが、`sakazuki-db` への接続のしかたは未確認です。
+
 ## Ruby バージョンアップ
 
 - .ruby-version のバージョンを上げる
