@@ -13,10 +13,10 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      rubocop:
+      bundler-rubocop:
         patterns:
           - "rubocop*"
-      rpsec:
+      bundler-rspec:
         patterns:
           - "rspec*"
           - "capybara*"
@@ -25,7 +25,7 @@ updates:
           - "simplecov*"
       # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
       # 名前で分けた group に入れるため、そのパターンをここで除く
-      minor:
+      bundler-minor:
         update-types: ["minor", "patch"]
         exclude-patterns:
           - "rubocop*"
@@ -43,23 +43,23 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      eslint:
+      npm-eslint:
         patterns:
           - "eslint*"
           - "@eslint/*"
           - "@stylistic/*"
           - "typescript-eslint"
           - "typescript"
-      stylelint:
+      npm-stylelint:
         patterns:
           - "stylelint*"
-      markuplint:
+      npm-markuplint:
         patterns:
           - "markuplint"
           - "@markuplint/*"
       # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
       # 名前で分けた group に入れるため、そのパターンをここで除く
-      minor:
+      npm-minor:
         update-types: ["minor", "patch"]
         exclude-patterns:
           - "eslint*"
@@ -79,13 +79,13 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      actions:
+      actions-official:
         patterns:
           - "actions/*"
         update-types: ["minor", "patch"]
       # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
       # 名前で分けた group に入れるため、そのパターンをここで除く
-      minor:
+      actions-minor:
         update-types: ["minor", "patch"]
         exclude-patterns:
           - "actions/*"
