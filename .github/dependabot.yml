@@ -23,9 +23,17 @@ updates:
           - "factory_bot*"
           - "parallel_tests"
           - "simplecov*"
-      # 依存は最初に条件が合った group に入るので、名前で分けた group より後に置く
+      # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
+      # 名前で分けた group に入れるため、そのパターンをここで除く
       minor:
         update-types: ["minor", "patch"]
+        exclude-patterns:
+          - "rubocop*"
+          - "rspec*"
+          - "capybara*"
+          - "factory_bot*"
+          - "parallel_tests"
+          - "simplecov*"
 
   # Maintain dependencies for Yarn
   - package-ecosystem: "npm"
@@ -49,9 +57,19 @@ updates:
         patterns:
           - "markuplint"
           - "@markuplint/*"
-      # 依存は最初に条件が合った group に入るので、名前で分けた group より後に置く
+      # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
+      # 名前で分けた group に入れるため、そのパターンをここで除く
       minor:
         update-types: ["minor", "patch"]
+        exclude-patterns:
+          - "eslint*"
+          - "@eslint/*"
+          - "@stylistic/*"
+          - "typescript-eslint"
+          - "typescript"
+          - "stylelint*"
+          - "markuplint"
+          - "@markuplint/*"
 
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
@@ -65,6 +83,9 @@ updates:
         patterns:
           - "actions/*"
         update-types: ["minor", "patch"]
-      # 依存は最初に条件が合った group に入るので、名前で分けた group より後に置く
+      # group は書いた順でなく specificity で選ばれ、update-types だけの group が優先される。
+      # 名前で分けた group に入れるため、そのパターンをここで除く
       minor:
         update-types: ["minor", "patch"]
+        exclude-patterns:
+          - "actions/*"
