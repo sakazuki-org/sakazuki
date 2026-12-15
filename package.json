@@ -19,11 +19,11 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@markuplint/erb-parser": "^5.6.1",
-    "@stylistic/eslint-plugin": "^6.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@types/bootstrap": "^5.2.11",
     "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-jsdoc": "^65.5.7",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsdoc": "^65.7.5",
     "globals": "^17.14.0",
     "markdownlint-cli": "^0.50.1",
     "markuplint": "^5.6.1",
@@ -33,7 +33,7 @@
     "stylelint-config-standard": "^41.1.0",
     "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   },
   "prettier": {
     "semi": false
