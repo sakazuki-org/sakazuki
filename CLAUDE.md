@@ -14,7 +14,7 @@ SAKAZUKI は Rails で作った日本酒の在庫管理アプリです。
 
 ## 技術スタック
 
-- バックエンド: Rails 8.1、Ruby 4.0（正確なバージョンは `Gemfile.lock` と `.ruby-version`）
+- バックエンド: Rails 8.1、Ruby 4.1（正確なバージョンは `Gemfile.lock` と `.ruby-version`）
 - データベース: PostgreSQL >= 18
 - フロントエンド: Hotwire（Turbo と Stimulus）、Bootstrap 5、esbuild（jsbundling-rails）でバンドルする TypeScript、Sass（cssbundling-rails）。Propshaft が `app/assets/builds/` から配信する
 - 認証: Devise（invitable、confirmable、lockable、trackable を使用）
