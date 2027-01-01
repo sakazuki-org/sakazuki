@@ -18,7 +18,7 @@
   "version": "0.1.0",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@markuplint/erb-parser": "^5.6.1",
+    "@markuplint/erb-parser": "^5.11.0",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/bootstrap": "^5.2.11",
     "eslint": "^10.16.0",
@@ -26,7 +26,7 @@
     "eslint-plugin-jsdoc": "^65.5.7",
     "globals": "^17.15.1",
     "markdownlint-cli": "^0.50.1",
-    "markuplint": "^5.6.1",
+    "markuplint": "^5.11.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "stylelint": "^18.1.0",
